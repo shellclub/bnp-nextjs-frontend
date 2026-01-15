@@ -1,0 +1,1062 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model break_point_log {
+  bpl_id       Int      @id @default(autoincrement())
+  bpl_lotno    String   @db.VarChar(50)
+  bpl_datetime DateTime @db.DateTime(0)
+  bpl_amount   Int
+  bpl_balance  Int?     @default(0)
+  bpl_action   String   @db.VarChar(3)
+  pbl_employee Int
+
+  @@index([bpl_datetime], map: "bpl_datetime")
+  @@index([bpl_lotno], map: "bpl_lotno")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model breakdown_data {
+  bre_id              Int       @id @default(autoincrement())
+  bre_sender          Int
+  bre_machine         Int
+  bre_msg             Int
+  bre_detail          String    @db.Text
+  bre_position        Int
+  bre_datetime        DateTime  @db.DateTime(0)
+  bre_status          Int
+  bre_status_datetime DateTime? @db.DateTime(0)
+  bre_epy_no          Int?
+  bre_start           DateTime? @db.DateTime(0)
+  bre_end             DateTime? @db.DateTime(0)
+  bre_finish_epy      Int?
+  bre_info            String?   @db.Text
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model breakdown_msg {
+  bd_id         Int      @id @default(autoincrement())
+  bd_sender     Int
+  bd_receive    Int
+  bd_msg        Int
+  msg_info      String   @db.Text
+  send_datetime DateTime @db.DateTime(0)
+  read_status   Int
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model customer_note {
+  cnt_id          Int      @id @default(autoincrement())
+  user_id         Int
+  cus_id          Int
+  note_header     String   @db.VarChar(255)
+  note_detail     String   @db.Text
+  note_file       String   @db.VarChar(100)
+  note_created_at DateTime @db.DateTime(0)
+  note_update_at  DateTime @db.DateTime(0)
+}
+
+model log_vacation {
+  log_vacation_id Int      @id @default(autoincrement()) @db.UnsignedInt
+  vc_id           Int?
+  epy_id          Int?
+  log_created_at  DateTime @default(now()) @db.Timestamp(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model lot_allow {
+  allow_id          Int       @id @default(autoincrement()) @db.UnsignedInt
+  user_id           Int?
+  lot_id            Int?
+  allow_date        DateTime? @db.Timestamp(0)
+  del_status        Int?
+  allow_description String?   @db.Text
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model lot_material {
+  user_allow   Int?
+  user_repeat  Int?
+  lot_id       Int       @id @default(autoincrement()) @db.UnsignedInt
+  receipt_id   Int?
+  invoice_id   Int?
+  user_get     Int?
+  lot_inr      Int?
+  lot_amount   Int?
+  sm_id        Int?
+  sl_price1    Int?
+  sl_price2    Int?
+  user_deliver String?   @db.Text
+  add_date     DateTime? @db.Timestamp(0)
+  edit_date    DateTime? @db.Timestamp(0)
+  del_date     DateTime? @db.Timestamp(0)
+  del_status   Int?
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model machine_group {
+  mc_group_id   Int    @id @default(autoincrement())
+  mc_group_name String @db.VarChar(200)
+  mc_group_info String @db.Text
+  user_id       Int
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model maintenance_data {
+  mtn_id         Int       @id @default(autoincrement())
+  mtn_machine_id Int?
+  mtn_epy_no     Int?
+  mtn_datetime   DateTime? @db.DateTime(0)
+  zone1          Int?
+  zone2          Int?
+  zone3          Int?
+  zone4          Int?
+  zone5          Int?
+  zone6          Int?
+  zone7          Int?
+  zone8          Int?
+  zone9          Int?
+  screwspeed     Float?
+  speed          Float?
+  vacuum         Int?
+  tak            Int?
+  mtn_info       String?   @db.Text
+}
+
+model material_data {
+  md_id          Int      @id @default(autoincrement())
+  machine_name   Int
+  machine_hopper Int
+  material_name  Int
+  md_batch       String   @db.VarChar(100)
+  edit_date      DateTime @db.Date
+  edit_time      DateTime @db.Time(0)
+  end_shift      String   @db.VarChar(1)
+  md_level       Int
+  md_plus        Float
+  md_shift       String   @db.VarChar(1)
+  md_volum       Float
+  sum_volume     Float
+  user_id        Int
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model mt_form_recin {
+  recin_id          Int       @id @default(autoincrement())
+  recin_type_id     Int
+  recin_type_name   String    @db.VarChar(100)
+  recin_date        DateTime  @db.Date
+  recin_no          String    @db.VarChar(100)
+  supmt_id          Int
+  recin_delivery_no String    @db.VarChar(100)
+  user_get          Int
+  user_chcek        Int
+  user_approve      Int
+  recin_create      DateTime? @db.Timestamp(0)
+  recin_update      DateTime? @db.Timestamp(0)
+  recin_delstatus   Int
+  recin_deldate     DateTime? @db.Timestamp(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model mt_form_recin_item {
+  initem_id        Int       @id @default(autoincrement())
+  recin_id         Int
+  sp_id            Int
+  initem_amount    Int
+  initem_lot       String    @db.VarChar(255)
+  initem_inr       String    @db.VarChar(255)
+  initem_price01   Float
+  initem_price02   Float
+  initem_create    DateTime? @db.Timestamp(0)
+  initem_update    DateTime? @db.Timestamp(0)
+  initem_delstatus Int
+  initem_deldate   DateTime? @db.Timestamp(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model mt_form_req_mt {
+  reqmt_id        Int       @id @default(autoincrement())
+  reqmt_type_id   Int
+  reqmt_type_name String    @db.VarChar(100)
+  reqmt_date      DateTime  @db.Date
+  dp_id           Int
+  reqmt_no        String    @db.VarChar(50)
+  user_req        Int
+  user_approve    Int
+  user_treasury   Int
+  user_use        Int
+  user_check      Int
+  reqmt_note      Int
+  reqmt_create    DateTime? @db.Timestamp(0)
+  reqmt_update    DateTime? @db.Timestamp(0)
+  reqmt_delstatus Int
+  reqmt_deldate   DateTime? @db.Timestamp(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model mt_form_req_mt_item {
+  reqitem_id        Int       @id @default(autoincrement())
+  reqmt_id          Int
+  sp_id             Int
+  reqitem_amount    Int
+  reqitem_lot       String    @db.VarChar(255)
+  reqitem_inr       String    @db.VarChar(255)
+  reqitem_create    DateTime? @db.Timestamp(0)
+  reqitem_update    DateTime? @db.Timestamp(0)
+  reqitem_delstatus Int
+  reqitem_deldate   DateTime? @db.Timestamp(0)
+}
+
+model mt_report_list {
+  mtre_id        Int       @id @default(autoincrement())
+  group_id       Int
+  mtre_title     String    @db.Text
+  mtre_detail    String    @db.Text
+  mtre_img       String    @db.Text
+  mtup_id        Int?
+  mtre_create    DateTime? @db.Timestamp(0)
+  mtre_update    DateTime? @db.Timestamp(0)
+  mtre_delstatus Int
+  mtre_deldate   DateTime? @db.Timestamp(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model mt_spare_supplier {
+  ssup_id           Int       @id @default(autoincrement())
+  sp_id             Int
+  supmt_id          Int
+  sp_price          Float
+  sp_discount       Float
+  sp_discount_total Float
+  sp_pricenet       Float
+  ssup_create       DateTime? @db.Timestamp(0)
+  ssup_update       DateTime? @db.Timestamp(0)
+  ssup_delstatus    Int
+  ssup_deldate      DateTime? @db.Timestamp(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model mt_stock_location {
+  slmt_id        Int       @id @default(autoincrement())
+  slmt_type      String    @db.VarChar(255)
+  slmt_no        String    @db.VarChar(10)
+  slmt_lock      String    @db.VarChar(10)
+  slmt_detail    String    @db.VarChar(255)
+  slmt_create    DateTime? @db.Timestamp(0)
+  slmt_update    DateTime? @db.Timestamp(0)
+  slmt_delstatus Int
+  slmt_deldate   DateTime? @db.DateTime(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model mt_stock_spares {
+  sp_id        Int       @id @default(autoincrement())
+  sp_code      String    @db.VarChar(50)
+  sp_name      String    @db.VarChar(255)
+  sefety_stock Int
+  sp_amount    Int
+  unit_id      Int
+  sp_type      String    @db.VarChar(2)
+  slmt_id      Int
+  sp_lot       String    @db.Text
+  sp_inr       String    @db.VarChar(255)
+  sp_create    DateTime? @db.Timestamp(0)
+  sp_update    DateTime? @db.Timestamp(0)
+  sp_delstatus Int
+  sp_deldate   DateTime? @db.Timestamp(0)
+}
+
+model mt_stock_unit {
+  unit_id        Int       @id @default(autoincrement())
+  unit_name      String    @db.VarChar(255)
+  unit_create    DateTime? @db.Timestamp(0)
+  unit_update    DateTime? @db.Timestamp(0)
+  unit_delstatus Int
+  unit_deldate   DateTime? @db.Timestamp(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model mt_supplier {
+  supmt_id        Int       @id @default(autoincrement())
+  supmt_name      String    @db.VarChar(255)
+  supmt_detail    String    @db.Text
+  supmt_create    DateTime? @db.Timestamp(0)
+  supmt_update    DateTime? @db.Timestamp(0)
+  supmt_delstatus Int
+  supmt_deldate   DateTime? @db.Timestamp(0)
+}
+
+model mt_update_list {
+  mtup_id     Int       @id @default(autoincrement())
+  mtup_name   String    @db.VarChar(255)
+  mtup_detail String    @db.Text
+  mtup_date   DateTime? @db.DateTime(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model pack {
+  pack_id        Int       @id @default(autoincrement())
+  pack_lotno     String    @db.VarChar(20)
+  from_lotno     String?   @db.VarChar(20)
+  pack_list      Int
+  pack_target    Int
+  product_name   Int
+  material_name  Int
+  product_color  Int
+  bag_qty        Int
+  box_qty        Int
+  total_qty      Int
+  cycle_pack     Float?
+  pack_datetime  DateTime  @db.DateTime(0)
+  pack_employee  Int
+  operator_name  String    @db.Text
+  inspected_name Int
+  pack_status    Int
+  pack_info      String    @db.Text
+  pack_qc        Int?
+  qc_comment     String?   @db.Text
+  pack_qc_date   DateTime? @db.DateTime(0)
+
+  @@index([from_lotno], map: "from_lotno")
+  @@index([from_lotno], map: "from_lotno_2")
+  @@index([pack_lotno], map: "pack_lotno")
+  @@index([pack_lotno], map: "pack_lotno_2")
+  @@index([product_name], map: "product_name")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model pack_checkin {
+  chk_id           Int      @id @default(autoincrement())
+  chk_lotno        String   @db.VarChar(20)
+  chk_product_name Int
+  chk_qty          Int
+  chk_epy_no       Int
+  chk_datetime     DateTime @db.DateTime(0)
+  chk_status       Int      @default(0)
+
+  @@index([chk_lotno], map: "chk_lotno")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model pack_detail {
+  pd_id         Int      @id @default(autoincrement())
+  pd_pack_lotno String   @db.VarChar(20)
+  pd_list       Int
+  pd_sublot     String   @db.VarChar(30)
+  pd_qty        Int
+  pd_employee   Int
+  pd_datetime   DateTime @db.DateTime(0)
+
+  @@index([pd_pack_lotno], map: "pd_pack_lotno")
+  @@index([pd_sublot], map: "pd_sublot")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model pick_allow {
+  allow_id          Int       @id @default(autoincrement()) @db.UnsignedInt
+  user_id           Int?
+  pick_id           Int?
+  allow_date        DateTime? @db.Timestamp(0)
+  del_status        Int?
+  allow_description String?   @db.Text
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model pick_items {
+  pick_id     Int  @db.UnsignedInt
+  sm_id       Int?
+  pick_amount Int?
+
+  @@ignore
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model pick_material {
+  pick_id          Int       @id @default(autoincrement()) @db.UnsignedInt
+  user_id          Int?
+  user_pick        Int?
+  category_id      Int?
+  pick_description String?   @db.Text
+  pick_date        DateTime? @db.Timestamp(0)
+  pick_status      Int?
+  edit_date        DateTime? @db.Timestamp(0)
+  del_status       Int?
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model pingo {
+  pin_id       Int       @id @default(autoincrement())
+  sublot_no    String    @db.VarChar(30)
+  take_work    Int?
+  pin_before   Int?
+  pingo_good   Int?
+  pingo        Int?
+  pinnogo      Int?
+  ringgo       Int?
+  ringnogo     Int?
+  pin_other    Int?
+  waste_qty    Int?
+  waste_kg     Float?
+  pin_info     String?   @db.Text
+  pin_employee Int?
+  pin_datetime DateTime? @db.DateTime(0)
+  qc_status    Int?
+  pack_status  Int?
+  qc_info      String?   @db.Text
+  qc_datetime  DateTime? @db.DateTime(0)
+
+  @@index([sublot_no], map: "sublot_no")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model pingo_detail {
+  pindetail_id       Int      @id @default(autoincrement())
+  pindetail_sublot   String   @db.VarChar(30)
+  pindetail_qty      Int
+  pindetail_datetime DateTime @db.DateTime(0)
+  epy_no             Int
+  take_work          Int?
+  pindetail_machine  Int?
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model productdayreport {
+  pdr_id            Int       @id @default(autoincrement())
+  process_status    Int?
+  list              Int
+  pdr_product_name  Int?
+  material          Int?
+  material2         Int?
+  pdr_color         Int?
+  pdr_caviry        Int?
+  pdr_date          DateTime? @db.Date
+  pdr_time          DateTime? @db.Time(0)
+  machine           Int?
+  cycletime         Int?
+  targetday         Int?
+  targethour        Int?
+  daynight          Int?
+  pdr_bag           Int?
+  pdr_box           Int?
+  lotno             String    @db.VarChar(50)
+  pdr_total         Int       @default(0)
+  pdr_total_balance Int?      @default(0)
+  total_time        Int?
+  shift             String?   @db.VarChar(1)
+  start_time        DateTime? @db.DateTime(0)
+  end_time          DateTime? @db.DateTime(0)
+  long_piece        Int?
+  short_piece       Int?
+  pdr_info          String    @db.Text
+  bad_head          Int?
+  bad_back          Int?
+  bad_spot          Float?
+  bad_custom        Float?
+  bad_other         Float?
+  bad_total         Float?
+  bad_total_pcs     Int?
+  bad_total_kg      Float?
+  edit_time         DateTime? @db.DateTime(0)
+  pdr_employee      Int?
+  pdr_technic       String?   @db.Text
+  pdr_skip          Int?
+  pdr_direct        Int       @default(0)
+  pdr_shelf         Int?
+  roll_number       Int?
+  user_id           Int?
+
+  @@index([edit_time], map: "edit_time")
+  @@index([lotno], map: "lotno")
+  @@index([machine], map: "machine")
+  @@index([pdr_date], map: "pdr_date")
+}
+
+model random_check {
+  rd_id       Int       @id @default(autoincrement())
+  rd_datetime DateTime? @db.DateTime(0)
+  rd_machine  Int?
+  rd_product  Int?
+  rd_qty      Int?
+  rd_pingo    Int?
+  rd_pinnogo  Int?
+  rd_ringgo   Int?
+  rd_ringnogo Int?
+  rd_result   Int?
+  rd_info     String?   @db.Text
+  rd_employee Int?
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model stock_material {
+  sm_id          Int     @id @default(autoincrement())
+  sm_code        String  @db.VarChar(50)
+  sm_name        String  @db.VarChar(50)
+  sm_description String? @db.Text
+  sm_weight      Float
+  sm_img         String? @db.Text
+  sm_amount      Int?    @default(0)
+  category_id    Int
+  type_id        Int
+  unit_id        Int
+  sm_qrcode      String? @db.Text
+  sm_tag         String  @db.Text
+  sm_property    String  @db.Text
+  sm_buy         String  @db.VarChar(11)
+  sm_packing     Int
+  wh_id          Int
+  st_id          Int
+  sm_row         String  @db.VarChar(10)
+  sm_floor       String  @db.VarChar(10)
+  sm_channel     String  @db.VarChar(10)
+  del_date       String  @db.Text
+  add_date       String? @db.Text
+  edit_date      String? @db.Text
+  status_del     Int
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model storage_area {
+  st_id      Int    @id @default(autoincrement())
+  wh_id      Int
+  st_row     String @db.VarChar(50)
+  st_floor   String @db.VarChar(11)
+  st_channel String @db.VarChar(11)
+  st_status  Int
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model sublot {
+  sublot_id          Int       @id @default(autoincrement())
+  process_status     Int?
+  sublot_pdr_id      Int?
+  sublot_product_id  Int
+  sublot_no          String    @db.VarChar(50)
+  sublot_type        Int?
+  sublot_info        String?   @db.Text
+  sublot_shift       String?   @db.VarChar(1)
+  list               Int
+  cut_qty            Int?      @default(0)
+  scale_qty          Int?      @default(0)
+  check_qty          Int?      @default(0)
+  pingo_qty          Int?      @default(0)
+  pingo_qty_datetime DateTime? @db.DateTime(0)
+  qc_pingo           Int?
+  qc_pingo_comment   String?   @db.Text
+  qc_pingo_date      DateTime? @db.DateTime(0)
+  qc_pingo_employee  Int?
+  employee           Int?
+  sublot_datetime    DateTime? @db.DateTime(0)
+  pack_staus         Int?
+  cycle_cut          Float?
+  cycle_scale        Float?
+  cycle_check        Float?
+  cycle_pingo        Float?
+  cycle_cut_info     String?   @db.Text
+  cycle_scale_info   String?   @db.Text
+  cycle_check_info   String?   @db.Text
+  cycle_pingo_info   String?   @db.Text
+  sublot_expose      Int?      @default(0)
+
+  @@index([sublot_datetime], map: "sublot_datetime")
+  @@index([sublot_no], map: "sublot_no")
+  @@index([sublot_product_id], map: "sublot_product_id")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model sublot_detail {
+  sd_id       Int       @id @default(autoincrement())
+  sublot_no   String    @db.VarChar(50)
+  sd_process  Int
+  sd_qty      Int
+  sd_datetime DateTime? @db.DateTime(0)
+  sd_employee Int
+  take_work   Int?
+  sd_machine  Int?
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_category {
+  category_id   Int    @id @default(autoincrement())
+  category_name String @db.VarChar(100)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_category_vacation {
+  category_vc_id         Int       @id @default(autoincrement()) @db.UnsignedInt
+  category_vc_name       String?   @db.VarChar(50)
+  category_vc_created_at DateTime? @db.Timestamp(0)
+  category_vc_updated_at DateTime? @db.Timestamp(0)
+  category_vc_del_status Int       @default(0)
+  category_vc_del_at     DateTime? @db.Timestamp(0)
+  category_status_amount Int?
+}
+
+model tb_color {
+  color_id   Int    @id @default(autoincrement())
+  color_code String @db.VarChar(200)
+  color_name String @db.VarChar(200)
+  color_info String @db.Text
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_count_vacation {
+  count_vacation_id         Int       @id @default(autoincrement()) @db.UnsignedInt
+  epy_id                    Int?
+  category_vc_id            Int?
+  count_vacation_remain     Float?    @db.Float
+  count_vacation_used       Float     @default(0) @db.Float
+  count_vacation_total      Float?    @db.Float
+  count_vacation_created_at DateTime? @db.Timestamp(0)
+  count_vacation_updated_at DateTime? @db.Timestamp(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_customer {
+  cus_id         Int      @id @default(autoincrement())
+  user_id        Int
+  company_name   String   @db.VarChar(100)
+  cus_tname      String   @db.VarChar(20)
+  cus_fname      String   @db.VarChar(100)
+  cus_lname      String   @db.VarChar(100)
+  cus_dep        String   @db.VarChar(100)
+  cus_phone      String   @db.VarChar(13)
+  cus_email      String   @db.VarChar(50)
+  cus_bday       DateTime @db.Date
+  cus_created_at DateTime @db.DateTime(0)
+  cus_update_at  DateTime @db.DateTime(0)
+  cus_del_status Int
+  cus_del_at     DateTime @db.DateTime(0)
+}
+
+model tb_department {
+  dp_id   Int      @id @default(autoincrement())
+  dp_name String   @db.VarChar(300)
+  dp_info String   @db.Text
+  dp_date DateTime @db.DateTime(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_education_exp {
+  edu_id         Int       @id @default(autoincrement()) @db.UnsignedInt
+  epy_id         Int
+  edu_name       String?   @db.VarChar(100)
+  edu_start      DateTime? @db.Date
+  edu_end        DateTime? @db.Date
+  edu_degree     String?   @db.VarChar(20)
+  edu_created_at DateTime? @default(now()) @db.Timestamp(0)
+  edu_updated_at DateTime? @db.Timestamp(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_employee {
+  epy_id             Int       @id @default(autoincrement()) @db.UnsignedInt
+  epy_img            String?   @db.LongText
+  epy_no             Int?
+  epy_p_no           String?   @db.VarChar(13)
+  epy_gender         String?   @db.VarChar(10)
+  epy_fname          String?   @db.VarChar(100)
+  epy_lname          String?   @db.VarChar(100)
+  epy_fname_eng      String    @db.VarChar(100)
+  epy_lname_eng      String    @db.VarChar(100)
+  epy_tel            String?   @db.VarChar(20)
+  epy_address        String?   @db.Text
+  epy_dp_id          Int?      @default(0) @db.UnsignedInt
+  epy_position_id    Int?      @default(0) @db.UnsignedInt
+  epy_birth          String?   @db.VarChar(10)
+  epy_age            Int?
+  epy_start_work     String?   @db.VarChar(10)
+  epy_marital_status String?   @db.VarChar(15)
+  epy_line_token     String?   @db.Text
+  epy_approver       Int?
+  epy_created_at     DateTime  @default(now()) @db.Timestamp(0)
+  epy_updated_at     DateTime? @db.Timestamp(0)
+  epy_del_status     Int       @default(0)
+  epy_del_at         DateTime? @db.Timestamp(0)
+
+  @@index([epy_no], map: "epy_no")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_epy_health {
+  health_id          Int       @id @default(autoincrement()) @db.UnsignedInt
+  epy_id             Int
+  disease_name       String?   @db.VarChar(50)
+  disease_created_at DateTime? @default(now()) @db.Timestamp(0)
+  disease_updated_at DateTime? @db.Timestamp(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_family_members {
+  fmy_id           Int       @id @default(autoincrement()) @db.UnsignedInt
+  epy_id           Int
+  fmy_gender       String?   @db.VarChar(10)
+  fmy_fname        String?   @db.VarChar(50)
+  fmy_lname        String?   @db.VarChar(50)
+  fmy_birth        DateTime? @db.Date
+  fmy_relationship String?   @db.VarChar(20)
+  fmy_phone        String?   @db.VarChar(20)
+  fmy_address      String?   @db.Text
+  fmy_created_at   DateTime? @default(now()) @db.Timestamp(0)
+  fmy_updated_at   DateTime? @db.Timestamp(0)
+}
+
+model tb_linetoken {
+  line_id       Int      @id @default(autoincrement())
+  line_name     String   @db.VarChar(200)
+  line_info     String   @db.Text
+  line_token    String   @db.VarChar(500)
+  chat_id       String   @db.VarChar(255)
+  line_datetime DateTime @db.DateTime(0)
+}
+
+model tb_log {
+  log_id       Int       @id @default(autoincrement())
+  massage      String    @db.Text
+  log_datetime DateTime? @db.DateTime(0)
+  error_code   String?   @db.VarChar(6)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_machine {
+  machine_id       Int    @id @default(autoincrement())
+  machine_group_id Int
+  machine_number   String @db.VarChar(3)
+  machine_code     String @db.VarChar(20)
+  machine_name     String @db.VarChar(200)
+  machine_info     String @db.Text
+  machine_hopper   Int
+  factor           Float
+  performance      Int    @default(1)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_massage {
+  msg_id       Int      @id @default(autoincrement())
+  msg_text     String   @db.Text
+  msg_info     String   @db.Text
+  msg_datetime DateTime @db.DateTime(0)
+  performance  Int      @default(1)
+}
+
+model tb_material {
+  mat_id   Int       @id @default(autoincrement())
+  mat_name String    @db.VarChar(200)
+  mat_info String    @db.Text
+  mat_date DateTime? @db.DateTime(0)
+  public   Int       @default(1)
+}
+
+model tb_matvol {
+  mv_id      Int    @id @default(autoincrement())
+  mv_machine Int
+  mv_hopper  Int
+  mv_level   Int
+  mv_volume  Float
+  mv_info    String @db.Text
+}
+
+model tb_month {
+  month_id         Int    @id @default(autoincrement())
+  month_number     String @db.VarChar(2)
+  month_name       String @db.VarChar(40)
+  month_short_name String @db.VarChar(10)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_number_day_vacation {
+  number_day_vacation_id         Int       @id @default(autoincrement()) @db.UnsignedInt
+  number_day_vacation_amount     Float     @db.Float
+  category_vc_id                 Int
+  number_day_vacation_created_at DateTime  @default(now()) @db.Timestamp(0)
+  number_day_vacation_updated_at DateTime? @db.Timestamp(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_overtime {
+  ot_id         Int       @id @default(autoincrement()) @db.UnsignedInt
+  epy_id        Int
+  ot_date       DateTime  @db.Date
+  ot_time_start DateTime  @db.Time(0)
+  ot_time_end   DateTime  @db.Time(0)
+  ot_hours      Float     @db.Float
+  ot_reason     String    @db.VarChar(100)
+  ot_status     Int       @default(0)
+  ot_status_hr  Int       @default(0)
+  ot_remark     String?   @db.VarChar(100)
+  ot_created_at DateTime  @default(now()) @db.Timestamp(0)
+  ot_updated_at DateTime? @db.Timestamp(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_position {
+  position_id   Int       @id @default(autoincrement()) @db.UnsignedInt
+  position_name String?   @db.VarChar(50)
+  position_info String    @db.Text
+  position_date DateTime? @db.DateTime(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_process {
+  process_id   Int    @id @default(autoincrement())
+  list         Int
+  process_name String @db.VarChar(200)
+  process_info String @db.Text
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_product {
+  product_id          Int     @id @default(autoincrement())
+  product_code        String? @db.VarChar(20)
+  product_shortname   String? @db.VarChar(20)
+  product_name        String? @db.VarChar(300)
+  product_info        String? @db.Text
+  product_aka         String? @db.VarChar(20)
+  rohs_free           Int?
+  product_weight      Float?
+  product_cycle_cut   Float?
+  product_cycle_scale Float?
+  product_cycle_check Float?
+  product_cycle_pingo Float?
+  epy_no              String? @db.VarChar(10)
+
+  @@index([product_id], map: "product_id")
+  @@index([product_name(length: 255)], map: "product_name")
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_shelf {
+  shelf_id    Int     @id @default(autoincrement())
+  shelf_label String? @db.VarChar(50)
+  shelf_name  String  @db.VarChar(500)
+  shelf_info  String? @db.Text
+  list        Int?
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_shift {
+  shift_id        Int       @id @default(autoincrement())
+  shift_name      String?   @db.VarChar(300)
+  shift_starttime DateTime? @db.Time(0)
+  shift_endtime   DateTime? @db.Time(0)
+  shift_info      String    @db.Text
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_type {
+  type_id     Int    @id @default(autoincrement())
+  type_name   String @db.VarChar(50)
+  type_status Int
+  type_date   String @db.Text
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_unit {
+  unit_id     Int    @id @default(autoincrement())
+  unit_name   String @db.VarChar(100)
+  unit_status Int
+  unit_date   String @db.Text
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_vacation {
+  vc_id          Int       @id @default(autoincrement()) @db.UnsignedInt
+  epy_id         Int
+  category_vc_id Int
+  vc_mode        Int?
+  vc_mode_time   Int?
+  vc_cause       String    @db.VarChar(50)
+  vc_date_start  DateTime? @db.Date
+  vc_date_end    DateTime? @db.Date
+  vc_time_start  DateTime? @db.Time(0)
+  vc_time_end    DateTime? @db.Time(0)
+  vc_status      Int       @default(0)
+  vc_status_hr   Int       @default(0)
+  vc_detail      String?   @db.Text
+  vc_updated_at  DateTime? @db.Timestamp(0)
+  vc_created_at  DateTime? @db.Timestamp(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_warehouse {
+  wh_id     Int    @id @default(autoincrement())
+  wh_code   String @db.VarChar(100)
+  wh_name   String @db.VarChar(100)
+  wh_amount Int
+  wh_status Int
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_work_exp {
+  work_exp_id         Int       @id @default(autoincrement()) @db.UnsignedInt
+  epy_id              Int?
+  work_exp_start      DateTime? @db.Date
+  work_exp_end        DateTime? @db.Date
+  work_exp_name       String?   @db.VarChar(70)
+  work_exp_position   String?   @db.VarChar(20)
+  work_exp_created_at DateTime? @default(now()) @db.Timestamp(0)
+  work_exp_updated_at DateTime? @db.Timestamp(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_work_sign {
+  work_sign_id        Int       @id @default(autoincrement()) @db.UnsignedInt
+  epy_id              Int?
+  work_sign_date      DateTime? @db.Date
+  work_sign_check_in  DateTime? @db.Timestamp(0)
+  work_sign_check_out DateTime? @db.Timestamp(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model tb_working {
+  wk_id            Int       @id @default(autoincrement())
+  wk_em_no         Int
+  wk_machine       Int
+  check_status     Int
+  checkin_date     DateTime? @db.DateTime(0)
+  checkout_date    DateTime? @db.DateTime(0)
+  sum_working_time String?   @db.VarChar(8)
+}
+
+model tb_year {
+  year_id       Int    @id @default(autoincrement())
+  year_th       String @db.VarChar(4)
+  year_en       String @db.VarChar(4)
+  year_short_th String @db.VarChar(2)
+  year_short_en String @db.VarChar(2)
+}
+
+model user_data {
+  user_id        Int       @id @default(autoincrement())
+  user_gid       Int       @default(1)
+  pid            String?   @db.VarChar(13)
+  fname          String?   @db.VarChar(200)
+  lname          String?   @db.VarChar(100)
+  bday           DateTime? @db.Date
+  sex            String?   @db.VarChar(10)
+  position       String?   @db.VarChar(200)
+  address        String?   @db.VarChar(150)
+  umpher         String?   @db.VarChar(50)
+  province       Int?
+  zipcode        String?   @db.VarChar(5)
+  phonenumber    String?   @db.VarChar(15)
+  email          String?   @db.VarChar(100)
+  signup         String?   @db.VarChar(100)
+  username       String?   @db.VarChar(30)
+  password       String?   @db.VarChar(255)
+  bpassword      String?   @db.VarChar(255)
+  loginstatus    Int?
+  lastupdate     DateTime? @db.DateTime(0)
+  lastlogin      String?   @db.VarChar(100)
+  user_ip        String?   @db.VarChar(15)
+  file           String?   @db.VarChar(100)
+  list           Int?
+  public         Int?
+  admin_id       Int?
+  epy_id         Int       @db.UnsignedInt
+  u_del_status   Int       @default(0)
+  u_del_at       DateTime? @db.Timestamp(0)
+  u_created_at   DateTime  @default(now()) @db.Timestamp(0)
+  chg_pass_count Int       @default(0)
+}
+
+model user_group {
+  group_id   Int    @id @default(autoincrement())
+  group_tid  Int
+  group_name String @db.VarChar(200)
+  file       String @db.VarChar(100)
+  info       String @db.VarChar(200)
+  admin      Int
+  public     Int    @default(1)
+  datetime   String @db.VarChar(100)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model waste_cut {
+  wc_id            Int      @id @default(autoincrement())
+  waste_sublot_no  String   @db.VarChar(16)
+  waste_part       Int
+  sublot_long      Int?
+  waste_head       Float?
+  wast_back        Float?
+  sublot_other     Float?
+  sublot_back      Int?
+  sublot_white     Int?
+  waste_wrongcolor Int?
+  waste_flat       Int?
+  waste_burn       Int?
+  waste_fin        Int?
+  waste_scrape     Int?
+  waste_sh         Int?
+  waste_long       Int?
+  waste_distor     Int?
+  waste_skin       Int?
+  waste_split      Int?
+  waste_through    Int?
+  waste_dirty      Int?
+  waste_other      Int?
+  waste_total      Int?
+  wc_datetime      DateTime @db.DateTime(0)
+  wc_employee      Int
+
+  @@index([waste_sublot_no], map: "waste_sublot_no")
+}
+
+model waste_lot {
+  waslot_id       Int      @id @default(autoincrement())
+  waslot_no       String   @db.VarChar(20)
+  waslot_shift    String   @db.VarChar(1)
+  waslot_list     Int
+  waslot_info     String   @db.Text
+  waslot_datetime DateTime @db.DateTime(0)
+  waslot_employee Int
+  waslot_qty      Int
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model waste_lot_detail {
+  ws_id       Int      @id @default(autoincrement())
+  waslot_no   String   @db.VarChar(20)
+  from_lotno  String   @db.VarChar(20)
+  ws_qty      Int
+  ws_epy_no   Int
+  ws_datetime DateTime @db.DateTime(0)
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model waste_pack {
+  waste_pack_id    Int       @id @default(autoincrement())
+  lotno            String?   @db.VarChar(20)
+  sublot_back      Int?
+  sublot_white     Int?
+  waste_wrongcolor Int?
+  waste_flat       Int?
+  waste_burn       Int?
+  waste_fin        Int?
+  waste_scrape     Int?
+  waste_sh         Int?
+  waste_long       Int?
+  waste_distor     Int?
+  waste_skin       Int?
+  waste_split      Int?
+  waste_through    Int?
+  waste_dirty      Int?
+  waste_other      Int?
+  waste_pack_date  DateTime? @db.DateTime(0)
+  waste_epy_no     Int?
+
+  @@index([lotno], map: "lotno")
+}
+
+model zone_exctrue {
+  zone_id   Int    @id @default(autoincrement())
+  zone_name String @db.VarChar(300)
+  zone_info String @db.Text
+}
